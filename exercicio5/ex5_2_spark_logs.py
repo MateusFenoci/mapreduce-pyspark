@@ -10,6 +10,7 @@ def analyze_logs_spark(log_file: str):
     spark = SparkSession.builder \
         .appName("Log Analysis") \
         .config("spark.driver.memory", "4g") \
+        .config("spark.sql.legacy.timeParserPolicy", "LEGACY") \
         .getOrCreate()
 
     try:
@@ -26,7 +27,7 @@ def analyze_logs_spark(log_file: str):
 
         parsed_logs = parsed_logs.withColumn(
             'timestamp_dt',
-            to_timestamp('timestamp', 'dd/MMM/yyyy:HH:mm:ss')
+            to_timestamp('timestamp', 'dd/MMM/yyyy:HH:mm:ss Z')
         )
 
         parsed_logs.createOrReplaceTempView("logs")
